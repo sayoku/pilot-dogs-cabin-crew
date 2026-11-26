@@ -73,9 +73,20 @@ Entry format is name, import path, props or params, one line example, owner.
 
 None yet.
 
+## Mobile screens
+
+| Route | File | Calls | Owner |
+|---|---|---|---|
+| `/faq` | `mobile/src/app/faq/index.tsx` | `GET /topics` | Nipun |
+| `/faq/[topicId]`, query `name` (topic name for the header) | `mobile/src/app/faq/[topicId].tsx` | `GET /faqs?topic_id=` | Nipun |
+
 ## Environment variables
 
-None yet. `backend/config.py` is a placeholder and reads nothing.
+`backend/config.py` is a placeholder and reads nothing.
+
+| Name | Where | What it is |
+|---|---|---|
+| `EXPO_PUBLIC_API_URL` | `mobile/.env` (example in `mobile/.env.example`) | Backend base URL. Defaults to `http://localhost:8000`. Bundled into the app, so never a secret. |
 
 ## Dependencies
 
@@ -89,9 +100,13 @@ None yet. `backend/config.py` is a placeholder and reads nothing.
 | Date | From | To | Request | Status |
 |---|---|---|---|---|
 | 2026-11-16 | Nipun | Anna H | Anyone can become admin. `/auth/signup` accepts `role: "admin"`, and any client can send `Bearer stub-admin` without signing up. Real auth needs staff approval for admin and co-pilot roles. Raised in the backend PR. | Open |
+| 2026-11-25 | Nipun | Whole team (shared mobile code) | Add a FAQ tab pointing to `/faq` in `mobile/src/components/app-tabs.tsx` and `app-tabs.web.tsx`. The tab navigators send any route without a tab back to Home, so the FAQ screens can't be reached until this lands. | Open |
+| 2026-11-25 | Nipun | Anna H | Add CORS middleware to the backend so the Expo web build (`localhost:8081`) can call it. Native builds don't need it. | Open |
 
 ## Changelog
 
 Newest at the top. Format is `date | who | area | what changed`.
+
+2026-11-25 | Nipun | faq | Added FAQ topic list (`/faq`) and topic FAQ list (`/faq/[topicId]`) screens, `EXPO_PUBLIC_API_URL`, and requests for a FAQ tab and backend CORS
 
 2026-11-16 | Nipun | docs | AGENTS.md and REGISTRY.md updated to match the merged backend: layout, route and error rules, all 19 endpoints, data shapes, auth helpers, dependencies
