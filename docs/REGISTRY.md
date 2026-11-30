@@ -100,12 +100,14 @@ None yet.
 | Date | From | To | Request | Status |
 |---|---|---|---|---|
 | 2026-11-16 | Nipun | Anna H | Anyone can become admin. `/auth/signup` accepts `role: "admin"`, and any client can send `Bearer stub-admin` without signing up. Real auth needs staff approval for admin and co-pilot roles. Raised in the backend PR. | Open |
-| 2026-11-25 | Nipun | Whole team (shared mobile code) | Add a FAQ tab pointing to `/faq` in `mobile/src/components/app-tabs.tsx` and `app-tabs.web.tsx`. The tab navigators send any route without a tab back to Home, so the FAQ screens can't be reached until this lands. | Open |
+| 2026-11-25 | Nipun | Whole team (shared mobile code) | Add a FAQ tab pointing to `/faq` in `mobile/src/components/app-tabs.tsx` and `app-tabs.web.tsx`. The tab navigators send any route without a tab back to Home, so the FAQ screens can't be reached without it. | Added in the FAQ PR, needs team review |
 | 2026-11-25 | Nipun | Anna H | Add CORS middleware to the backend so the Expo web build (`localhost:8081`) can call it. Native builds don't need it. | Open |
 
 ## Changelog
 
 Newest at the top. Format is `date | who | area | what changed`.
+
+2026-11-30 | Nipun | faq | Added a FAQ tab to `app-tabs.tsx` and `app-tabs.web.tsx` (shared, needs team review), and moved the FAQ screens below the web tab bar
 
 2026-11-25 | Nipun | faq | Added FAQ topic list (`/faq`) and topic FAQ list (`/faq/[topicId]`) screens, `EXPO_PUBLIC_API_URL`, and requests for a FAQ tab and backend CORS
 
