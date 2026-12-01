@@ -31,7 +31,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     // On web the tab bar (app-tabs.web.tsx) floats over the top of the page. Offset the whole
-    // stack, header included, by the same Spacing.six that explore.tsx uses for this.
+    // stack, header included, by Spacing.six, which clears the bar's height.
     paddingTop: Platform.OS === 'web' ? Spacing.six : 0,
   },
 });

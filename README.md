@@ -82,7 +82,7 @@ Test: no tests yet (Jest is not set up in `mobile/`).
 
 Known gaps:
 - The FAQ tab lives in shared code (`src/components/app-tabs.tsx` and `app-tabs.web.tsx`) and
-  still needs the team's review. It reuses the Explore icon for now.
+  still needs the team's review. It reuses the old starter icon (`tabIcons/explore.png`) for now.
 - No FAQ detail screen and no search box yet.
 - The web build can't call the backend because the backend sends no CORS headers. Native builds are unaffected.
 

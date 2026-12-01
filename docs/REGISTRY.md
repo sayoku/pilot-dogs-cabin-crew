@@ -107,6 +107,8 @@ None yet.
 
 Newest at the top. Format is `date | who | area | what changed`.
 
+2026-11-30 | Nipun | mobile | Removed the Expo starter code: Explore screen and tab, animated splash and logo, web badge, hint row, collapsible, external link, Docs link and "Expo Starter" label in the web tab bar, `reset-project` script, and demo images. Home (`src/app/index.tsx`) is now a placeholder
+
 2026-11-30 | Nipun | faq | Added a FAQ tab to `app-tabs.tsx` and `app-tabs.web.tsx` (shared, needs team review), and moved the FAQ screens below the web tab bar
 
 2026-11-25 | Nipun | faq | Added FAQ topic list (`/faq`) and topic FAQ list (`/faq/[topicId]`) screens, `EXPO_PUBLIC_API_URL`, and requests for a FAQ tab and backend CORS
