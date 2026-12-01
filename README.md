@@ -65,6 +65,27 @@ valid token. `/admin/*` needs `stub-admin`.
 | Admin: answer questions | `GET /admin/questions?status=`, `POST /admin/questions/{id}/answer` |
 | Admin: upload | `POST/PUT/DELETE /admin/training-materials`, `POST/PUT/DELETE /admin/faqs` |
 
+## FAQ browse (mobile)
+
+Owner Nipun. Files in `mobile/src/app/faq/`.
+
+- `/faq` (`index.tsx`) lists topics from `GET /topics`. Tapping one opens that topic.
+- `/faq/<topicId>` (`[topicId].tsx`) lists that topic's questions and answers from `GET /faqs?topic_id=`.
+- `_layout.tsx` is a stack, so the topic screen has a back button to the list. On web it also
+  pushes both screens below the floating tab bar.
+- Reach it from the **FAQ** tab in the tab bar, on iOS, Android, and web.
+
+Run: start the backend, copy `mobile/.env.example` to `mobile/.env` and set `EXPO_PUBLIC_API_URL`
+for your device, then `cd mobile && npx expo start`.
+
+Test: no tests yet (Jest is not set up in `mobile/`).
+
+Known gaps:
+- The FAQ tab lives in shared code (`src/components/app-tabs.tsx` and `app-tabs.web.tsx`) and
+  still needs the team's review. It reuses the Explore icon for now.
+- No FAQ detail screen and no search box yet.
+- The web build can't call the backend because the backend sends no CORS headers. Native builds are unaffected.
+
 ## TODO
 
 - Real password hashing and Google token verification
